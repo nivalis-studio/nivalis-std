@@ -2,7 +2,7 @@
 	"name": "@nivalis/std",
 	"type": "module",
 	"version": "3.0.0-beta.1",
-	"description": "Set of utilities",
+	"description": "Small helpers shared by Nivalis projects",
 	"publishConfig": {
 		"access": "public"
 	},
@@ -18,23 +18,27 @@
 	"exports": {
 		"./package.json": "./package.json",
 		".": {
-			"import": {
-				"types": "./dist/index.d.ts",
-				"default": "./dist/index.mjs"
-			},
-			"require": {
-				"types": "./dist/index.d.cts",
-				"default": "./dist/index.cjs"
-			}
+			"types": "./dist/index.d.ts",
+			"default": "./dist/index.js"
+		},
+		"./http-status": {
+			"types": "./dist/http-status.d.ts",
+			"default": "./dist/http-status.js"
+		},
+		"./is": {
+			"types": "./dist/is.d.ts",
+			"default": "./dist/is.js"
+		},
+		"./time": {
+			"types": "./dist/time.d.ts",
+			"default": "./dist/time.js"
 		}
 	},
 	"sideEffects": false,
-	"main": "./dist/index.cjs",
-	"module": "./dist/index.mjs",
 	"types": "./dist/index.d.ts",
 	"files": ["LICENSE", "README.md", "dist"],
 	"engines": {
-		"node": ">=17.0.0"
+		"node": ">=20.19.0"
 	},
 	"scripts": {
 		"test": "bun test",
@@ -53,17 +57,7 @@
 		"@types/bun": "1.3.11",
 		"lefthook": "2.1.4",
 		"taze": "19.10.0",
-		"tsdown": "0.21.6",
-		"typescript": "^5.0.0",
-		"vitest": "4.1.2"
-	},
-	"peerDependencies": {
-		"typescript": "^5"
-	},
-	"unbuild": {
-		"declaration": true,
-		"exports": "named",
-		"preserveModules": true,
-		"sourcemap": true
+		"tsdown": "0.23.13",
+		"typescript": "7.1.2"
 	}
 }

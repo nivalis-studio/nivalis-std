@@ -1,8 +1,8 @@
 {
 	"compilerOptions": {
 		"target": "ESNext",
-		"jsx": "react-jsx",
 		"lib": ["ESNext"],
+		"types": ["bun"],
 		"moduleDetection": "force",
 		"module": "ESNext",
 		"moduleResolution": "bundler",
