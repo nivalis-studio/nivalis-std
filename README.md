@@ -20,10 +20,10 @@ httpStatus.notFound; // 404
 
 | Topic | Exports |
 | --- | --- |
-| HTTP (also `@nivalis/std/http-status`) | `httpStatus`, `isHttpStatusOk`, `isHttpStatusError` |
+| HTTP (also `@nivalis/std/http-status`) | `httpStatus` |
 | Null checks (also `@nivalis/std/is`) | `nonNullable`, `fieldNonNullable` |
 | Durations (also `@nivalis/std/time`) | `parseMs`, `since` |
-| Dates | `getDateFromDeltaDays`, `getDaysSince`, `isInThisMonth`, `isToday` |
+| Dates | `getDateFromDeltaDays`, `isInThisMonth`, `isToday` |
 | Formatting | `formatPrice`, `slugify`, `toHumanCount` |
 | Random ids | `generateId`, `generateRandomChar` |
 | Geography | `deg2rad`, `haversin`, `EARTH_RADIUS_IN_METERS` |
@@ -45,7 +45,7 @@ Replace the removed helpers:
 | `camel`, `snake`, `dash`, `pascal` | `camelCase`, `snakeCase`, `kebabCase`, `pascalCase` from `es-toolkit` (for `helloWorld`, v2 returned `HelloWorld`, `_hello_world`, `-hello-world`, `Helloworld`) |
 | `Mutex`, `Semaphore` | same name in `es-toolkit`, different API: `await acquire()`, then `release()` in a `finally` |
 | `Result`, `ok`, `err` | [neverthrow](https://github.com/supermacro/neverthrow) |
-| `Exception`, `SafeJson`, `List`, `Future` | removed, no replacement |
+| `getDaysSince`, `isHttpStatusOk`, `isHttpStatusError`, `Exception`, `SafeJson`, `List`, `Future` | removed, no replacement |
 
 Only the `/http-status`, `/is` and `/time` subpaths remain. Import everything else from `@nivalis/std`.
 

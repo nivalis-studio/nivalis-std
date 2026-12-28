@@ -1,20 +1,8 @@
 import { afterEach, describe, expect, setSystemTime, test } from 'bun:test';
-import {
-  getDateFromDeltaDays,
-  getDaysSince,
-  isInThisMonth,
-  isToday,
-} from './dates';
+import { getDateFromDeltaDays, isInThisMonth, isToday } from './dates';
 
 afterEach(() => {
   setSystemTime();
-});
-
-test('getDaysSince counts full days only', () => {
-  setSystemTime(new Date('2026-03-10T12:00:00Z'));
-
-  expect(getDaysSince(new Date('2026-03-05T12:00:00Z'))).toBe(5);
-  expect(getDaysSince(new Date('2026-03-05T12:00:01Z'))).toBe(4);
 });
 
 test('isToday compares local calendar days', () => {

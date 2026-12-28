@@ -1,4 +1,4 @@
-const success = {
+export const httpStatus = {
   ok: 200,
   created: 201,
   accepted: 202,
@@ -8,9 +8,6 @@ const success = {
   multiStatus: 207,
   alreadyReported: 208,
   imUsed: 226,
-} as const;
-
-const error = {
   badRequest: 400,
   unauthorized: 401,
   paymentRequired: 402,
@@ -53,16 +50,4 @@ const error = {
   networkAuthenticationRequired: 511,
 } as const;
 
-export const httpStatus = { ...success, ...error } as const;
-
-export type HttpStatusOk = (typeof success)[keyof typeof success];
-export type HttpStatusError = (typeof error)[keyof typeof error];
-export type HttpStatus = HttpStatusOk | HttpStatusError;
-
-/** Whether `status` is one of the 2xx codes in `httpStatus`. */
-export const isHttpStatusOk = (status: number): status is HttpStatusOk =>
-  Object.values<number>(success).includes(status);
-
-/** Whether `status` is one of the 4xx or 5xx codes in `httpStatus`. */
-export const isHttpStatusError = (status: number): status is HttpStatusError =>
-  Object.values<number>(error).includes(status);
+export type HttpStatus = (typeof httpStatus)[keyof typeof httpStatus];
