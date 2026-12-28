@@ -17,8 +17,7 @@ export const slugify = (text: string): string =>
   text
     .normalize('NFD')
     .toLowerCase()
-    .replaceAll(/[œæßøł]/g, letter => LIGATURES[letter])
     .replaceAll(/\s+/g, '-')
-    .replaceAll(/[^\w-]+/g, '')
+    .replaceAll(/[^\w-]/g, char => LIGATURES[char] ?? '')
     .replaceAll(/-{2,}/g, '-')
     .replaceAll(/^-|-$/g, '');

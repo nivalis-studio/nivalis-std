@@ -35,6 +35,5 @@ export const parseMs = (ms: number): string => {
   return `${Math.floor(hours / 24)} days`;
 };
 
-/** Formats the time elapsed between two timestamps, up to now by default. */
 export const since = (from: number, until: number = Date.now()): string =>
   parseMs(until - from);

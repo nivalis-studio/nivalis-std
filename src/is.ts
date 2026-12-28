@@ -1,5 +1,4 @@
 /**
- * Whether `value` is neither `null` nor `undefined`.
  * @example
  * [1, null, 2].filter(nonNullable); // [1, 2]
  */
@@ -12,12 +11,8 @@ export const nonNullable = <T>(value: T): value is NonNullable<T> =>
  * users.filter(fieldNonNullable('email'));
  */
 export const fieldNonNullable =
-  <Rec extends { [key: string]: unknown }, Key extends keyof Rec>(field: Key) =>
+  <Rec, Key extends keyof Rec>(field: Key) =>
   (
-    value: Rec,
-  ): value is NonNullable<
-    Rec & {
-      [K in Key]-?: Exclude<NonNullable<Rec[K]>, undefined>;
-    }
-  > =>
+    value: Rec | null | undefined,
+  ): value is Rec & { [K in Key]-?: NonNullable<Rec[K]> } =>
     nonNullable(value?.[field]);

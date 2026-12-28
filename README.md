@@ -36,20 +36,25 @@ Replace the removed helpers:
 | --- | --- |
 | `group` | `groupBy` from `es-toolkit` |
 | `chunk`, `shuffle`, `union`, `uniq`, `omit`, `debounce`, `once`, `isEqual`… | same name in `es-toolkit` |
-| `remove(array, item)` | `without` from `es-toolkit` (its `remove` changes the array in place) |
+| `remove(array, item)` | `without` from `es-toolkit` (removes every match, not only the first; es-toolkit's own `remove` changes the array in place) |
 | `difference`, `intersection` with more than two arrays | chain the `es-toolkit` calls, which take two arrays |
-| `sleep`, `memo`, `deepMerge` | `delay`, `memoize`, `toMerged` from `es-toolkit` |
+| `sleep` | `delay` from `es-toolkit` |
+| `memo` | `memoize` from `es-toolkit`, only for functions with one argument; objects are compared by reference |
+| `deepMerge` | `toMerged` from `es-toolkit` (merges arrays by index, `deepMerge` replaced them) |
 | `pick(array)`, `sample(array, size)` | `sample`, `sampleSize` from `es-toolkit` |
-| `camel`, `snake`, `dash`, `pascal` | `camelCase`, `snakeCase`, `kebabCase`, `pascalCase` from `es-toolkit` |
-| `Mutex`, `Semaphore` | same name in `es-toolkit` |
+| `camel`, `snake`, `dash`, `pascal` | `camelCase`, `snakeCase`, `kebabCase`, `pascalCase` from `es-toolkit` (for `helloWorld`, v2 returned `HelloWorld`, `_hello_world`, `-hello-world`, `Helloworld`) |
+| `Mutex`, `Semaphore` | same name in `es-toolkit`, different API: `await acquire()`, then `release()` in a `finally` |
 | `Result`, `ok`, `err` | [neverthrow](https://github.com/supermacro/neverthrow) |
 | `Exception`, `SafeJson`, `List`, `Future` | removed, no replacement |
+
+Only the `/http-status`, `/is` and `/time` subpaths remain. Import everything else from `@nivalis/std`.
 
 Behaviour changes in the helpers that stay:
 
 - `getDateFromDeltaDays` moves by calendar days, so the local time no longer shifts when the clocks change.
 - `slugify` converts `œ`, `æ`, `ß`, `ø` and `ł` instead of dropping them.
 - `formatPrice` uses the currency's own number of decimals (none for JPY).
+- `formatPrice` with `disableCents` looks at the total, not the unit price: 2 × 10.50 € gives `21 €`.
 - `toHumanCount(999_999)` returns `1.00 M` instead of `1.00e+3 K`.
 - `generateId` and `generateRandomChar` use a cryptographically secure source, up to 16 384 characters.
 - CommonJS builds are gone. `require()` needs Node 20.19 or later.

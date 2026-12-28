@@ -16,26 +16,13 @@
 		"url": "https://github.com/nivalis-studio/nivalis-std/issues"
 	},
 	"exports": {
-		"./package.json": "./package.json",
-		".": {
-			"types": "./dist/index.d.ts",
-			"default": "./dist/index.js"
-		},
-		"./http-status": {
-			"types": "./dist/http-status.d.ts",
-			"default": "./dist/http-status.js"
-		},
-		"./is": {
-			"types": "./dist/is.d.ts",
-			"default": "./dist/is.js"
-		},
-		"./time": {
-			"types": "./dist/time.d.ts",
-			"default": "./dist/time.js"
-		}
+		".": "./dist/index.js",
+		"./http-status": "./dist/http-status.js",
+		"./is": "./dist/is.js",
+		"./time": "./dist/time.js",
+		"./package.json": "./package.json"
 	},
 	"sideEffects": false,
-	"types": "./dist/index.d.ts",
 	"files": ["LICENSE", "README.md", "dist"],
 	"engines": {
 		"node": ">=20.19.0"
@@ -46,7 +33,7 @@
 		"lint:fix": "biome check --write",
 		"ts": "tsc",
 		"build": "tsdown",
-		"prepack": "tsdown",
+		"prepack": "bun run build",
 		"prepare": "bunx lefthook install"
 	},
 	"devDependencies": {

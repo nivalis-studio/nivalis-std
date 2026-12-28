@@ -1,14 +1,11 @@
 {
-	"$schema": "https://biomejs.dev/schemas/2.4.9/schema.json",
+	"$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
 	"extends": ["@nivalis/biome-config"],
 	"linter": {
 		"rules": {
 			"style": {
 				"useConsistentArrayType": "off",
 				"noMagicNumbers": "off"
-			},
-			"suspicious": {
-				"noExplicitAny": "off"
 			}
 		}
 	}

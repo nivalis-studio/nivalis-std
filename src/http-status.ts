@@ -1,5 +1,4 @@
-/** HTTP status codes by name. */
-export const httpStatus = {
+const success = {
   ok: 200,
   created: 201,
   accepted: 202,
@@ -9,6 +8,9 @@ export const httpStatus = {
   multiStatus: 207,
   alreadyReported: 208,
   imUsed: 226,
+} as const;
+
+const error = {
   badRequest: 400,
   unauthorized: 401,
   paymentRequired: 402,
@@ -51,23 +53,16 @@ export const httpStatus = {
   networkAuthenticationRequired: 511,
 } as const;
 
-type Success<Status> = Status extends number
-  ? `${Status}` extends `2${string}`
-    ? Status
-    : never
-  : never;
+export const httpStatus = { ...success, ...error } as const;
 
-export type HttpStatus = (typeof httpStatus)[keyof typeof httpStatus];
-export type HttpStatusOk = Success<HttpStatus>;
-export type HttpStatusError = Exclude<HttpStatus, HttpStatusOk>;
+export type HttpStatusOk = (typeof success)[keyof typeof success];
+export type HttpStatusError = (typeof error)[keyof typeof error];
+export type HttpStatus = HttpStatusOk | HttpStatusError;
 
-const isKnown = (status: number): boolean =>
-  Object.values<number>(httpStatus).includes(status);
-
-/** Whether `status` is a known 2xx code. */
+/** Whether `status` is one of the 2xx codes in `httpStatus`. */
 export const isHttpStatusOk = (status: number): status is HttpStatusOk =>
-  status < 300 && isKnown(status);
+  Object.values<number>(success).includes(status);
 
-/** Whether `status` is a known 4xx or 5xx code. */
+/** Whether `status` is one of the 4xx or 5xx codes in `httpStatus`. */
 export const isHttpStatusError = (status: number): status is HttpStatusError =>
-  status >= 400 && isKnown(status);
+  Object.values<number>(error).includes(status);
