@@ -9,9 +9,9 @@ pnpm add @nivalis/std
 ```
 
 ```ts
-import { formatPrice, httpStatus, slugify } from '@nivalis/std';
+import { httpStatus, parseMs, slugify } from '@nivalis/std';
 
-formatPrice({ amount: '10.5', currencyCode: 'EUR' }); // '10,50 €'
+parseMs(90_000); // '1m30s'
 slugify("Œuvre d'été"); // 'oeuvre-dete'
 httpStatus.notFound; // 404
 ```
@@ -21,10 +21,9 @@ httpStatus.notFound; // 404
 | Topic | Exports |
 | --- | --- |
 | HTTP (also `@nivalis/std/http-status`) | `httpStatus` |
-| Null checks (also `@nivalis/std/is`) | `nonNullable`, `fieldNonNullable` |
+| Null checks (also `@nivalis/std/is`) | `nonNullable` |
 | Durations (also `@nivalis/std/time`) | `parseMs`, `since` |
-| Dates | `getDateFromDeltaDays`, `isInThisMonth`, `isToday` |
-| Formatting | `formatPrice`, `slugify`, `toHumanCount` |
+| Strings | `slugify` |
 | Random ids | `generateId`, `generateRandomChar` |
 | Geography | `deg2rad`, `haversin`, `EARTH_RADIUS_IN_METERS` |
 
@@ -45,17 +44,14 @@ Replace the removed helpers:
 | `camel`, `snake`, `dash`, `pascal` | `camelCase`, `snakeCase`, `kebabCase`, `pascalCase` from `es-toolkit` (for `helloWorld`, v2 returned `HelloWorld`, `_hello_world`, `-hello-world`, `Helloworld`) |
 | `Mutex`, `Semaphore` | same name in `es-toolkit`, different API: `await acquire()`, then `release()` in a `finally` |
 | `Result`, `ok`, `err` | [neverthrow](https://github.com/supermacro/neverthrow) |
-| `getDaysSince`, `isHttpStatusOk`, `isHttpStatusError`, `Exception`, `SafeJson`, `List`, `Future` | removed, no replacement |
+| `formatPrice`, `toHumanCount` | `Intl.NumberFormat` with `style: 'currency'` or `notation: 'compact'` |
+| `getDateFromDeltaDays`, `getDaysSince`, `isInThisMonth`, `isToday`, `fieldNonNullable`, `isHttpStatusOk`, `isHttpStatusError`, `Exception`, `SafeJson`, `List`, `Future` | removed, no replacement |
 
 Only the `/http-status`, `/is` and `/time` subpaths remain. Import everything else from `@nivalis/std`.
 
 Behaviour changes in the helpers that stay:
 
-- `getDateFromDeltaDays` moves by calendar days, so the local time no longer shifts when the clocks change.
 - `slugify` converts `œ`, `æ`, `ß`, `ø` and `ł` instead of dropping them.
-- `formatPrice` uses the currency's own number of decimals (none for JPY).
-- `formatPrice` with `disableCents` looks at the total, not the unit price: 2 × 10.50 € gives `21 €`.
-- `toHumanCount(999_999)` returns `1.00 M` instead of `1.00e+3 K`.
 - `generateId` and `generateRandomChar` use a cryptographically secure source, up to 16 384 characters.
 - CommonJS builds are gone. `require()` needs Node 20.19 or later.
 
