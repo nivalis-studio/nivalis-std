@@ -1,8 +1,12 @@
 {
 	"compilerOptions": {
 		"target": "ESNext",
-		"lib": ["ESNext"],
-		"types": ["bun"],
+		"lib": [
+			"ESNext"
+		],
+		"types": [
+			"bun"
+		],
 		"moduleDetection": "force",
 		"module": "ESNext",
 		"moduleResolution": "bundler",
@@ -12,5 +16,8 @@
 		"verbatimModuleSyntax": true,
 		"skipLibCheck": true
 	},
-	"exclude": ["dist", "node_modules"]
+	"exclude": [
+		"dist",
+		"node_modules"
+	]
 }

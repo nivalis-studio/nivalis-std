@@ -1,0 +1,24 @@
+name: Publish Package
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      # Node and Bun at the versions pinned in the repo.
+      # Node 24 bundles npm >= 11.5.1, required for trusted publishing.
+      - uses: jdx/mise-action@v5
+
+      - run: bun install --frozen-lockfile
+      - run: bun run check
+      - run: npm publish

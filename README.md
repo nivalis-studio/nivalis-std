@@ -59,5 +59,5 @@ Behaviour changes in the helpers that stay:
 
 ```sh
 bun install
-bun run lint && bun run ts && bun run test && bun run build
+bun run check
 ```

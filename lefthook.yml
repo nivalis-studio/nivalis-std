@@ -6,3 +6,6 @@ pre-commit:
   jobs:
     - run: bun biome check --write --no-errors-on-unmatched --files-ignore-unknown=true --colors=off {staged_files}
       stage_fixed: true
+pre-push:
+  jobs:
+    - run: bun run check
