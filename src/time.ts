@@ -7,9 +7,11 @@
  * parseMs(5_400_000); // '1h30m'
  * parseMs(172_800_000); // '2 days'
  */
-export const parseMs = (ms: number): string => {
+export const parseMs = (duration: number): string => {
+  const ms = Math.round(duration);
+
   if (ms < 1000) {
-    return `${Math.round(ms)} ms`;
+    return `${ms} ms`;
   }
 
   if (ms < 5000) {
