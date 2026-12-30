@@ -5,7 +5,8 @@
 		"rules": {
 			"style": {
 				"useConsistentArrayType": "off",
-				"noMagicNumbers": "off"
+				"noMagicNumbers": "off",
+				"noRestrictedImports": "off"
 			}
 		}
 	}
